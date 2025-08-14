@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(to bottom, #e0f2fe, #bfdbfe);
+        }
+        .nav-sticky {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.15);
+        }
+        .btn-primary {
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .btn-primary:hover {
+            transform: scale(1.05);
+            background-color: #2563eb;
+        }
+        table {
+            min-width: 100%;
+        }
+        table tr {
+            transition: background-color 0.2s ease;
+        }
+        table tr:hover {
+            background-color: #f1f5f9;
+        }
+        .action-btn {
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+        .action-btn:hover {
+            transform: scale(1.1);
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        /* Responsive table for small screens */
+        @media (max-width: 640px) {
+            table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+            thead {
+                display: none;
+            }
+            tbody tr {
+                display: block;
+                margin-bottom: 1rem;
+                border-bottom: 1px solid #e5e7eb;
+            }
+            tbody td {
+                display: flex;
+                justify-content: space-between;
+                padding: 0.5rem 1rem;
+                position: relative;
+            }
+            tbody td:before {
+                content: attr(data-label);
+                font-weight: bold;
+                color: #374151;
+                margin-right: 1rem;
+            }
+            tbody td:last-child {
+                justify-content: flex-start;
+                gap: 1rem;
+            }
+        }
+        /* Hamburger menu styles for small and medium screens */
+        .nav-menu {
+            transition: all 0.3s ease;
+        }
+        @media (max-width: 1024px) {
+            .nav-menu.hidden {
+                max-height: 0;
+                opacity: 0;
+                overflow: hidden;
+            }
+            .nav-menu:not(.hidden) {
+                max-height: 500px;
+                opacity: 1;
+            }
+        }
+        @media (min-width: 1025px) {
+            .nav-menu {
+                max-height: none !important;
+                opacity: 1 !important;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col">
+    <!-- Navigation Bar -->
+    <nav class="bg-gradient-to-r from-blue-700 to-blue-500 text-white p-4 shadow-lg nav-sticky">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight"><i class="fas fa-hospital mr-2"></i>Hospital Management System</h1>
+            <!-- Hamburger Icon (visible only on small and medium screens) -->
+            <button id="hamburger" class="lg:hidden text-2xl focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+            <!-- Navigation Links -->
+            <ul id="nav-menu" class="nav-menu hidden lg:flex lg:flex-row lg:space-x-8 lg:space-y-0 flex-col space-y-2 text-center w-full lg:w-auto absolute lg:static left-0 top-16 bg-blue-600 lg:bg-transparent p-4 lg:p-0">
+                <li><a href="#dashboard" class="text-base lg:text-lg hover:text-blue-100 transition duration-200"><i class="fas fa-tachometer-alt mr-1"></i>Dashboard</a></li>
+                <li><a href="#patients" class="text-base lg:text-lg hover:text-blue-100 transition duration-200"><i class="fas fa-user-injured mr-1"></i>Patients</a></li>
+                <li><a href="#appointments" class="text-base lg:text-lg hover:text-blue-100 transition duration-200"><i class="fas fa-calendar-check mr-1"></i>Appointments</a></li>
+                <li><a href="#staff" class="text-base lg:text-lg hover:text-blue-100 transition duration-200"><i class="fas fa-user-md mr-1"></i>Staff</a></li>
+                <li><a href="#" class="text-base lg:text-lg hover:text-blue-100 transition duration-200"><i class="fas fa-sign-out-alt mr-1"></i>Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto p-4 sm:p-6 flex-grow">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="mb-10 fade-in">
+            <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mb-6"><i class="fas fa-tachometer-alt mr-2"></i>Dashboard</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                <div class="bg-white p-4 sm:p-6 rounded-xl shadow-lg card-hover">
+                    <h3 class="text-lg sm:text-xl font-semibold text-gray-700"><i class="fas fa-users mr-2 text-blue-600"></i>Total Patients</h3>
+                    <p class="text-3xl sm:text-4xl text-blue-600 font-extrabold mt-2">1,234</p>
+                </div>
+                <div class="bg-white p-4 sm:p-6 rounded-xl shadow-lg card-hover">
+                    <h3 class="text-lg sm:text-xl font-semibold text-gray-700"><i class="fas fa-calendar-day mr-2 text-blue-600"></i>Appointments Today</h3>
+                    <p class="text-3xl sm:text-4xl text-blue-600 font-extrabold mt-2">56</p>
+                </div>
+                <div class="bg-white p-4 sm:p-6 rounded-xl shadow-lg card-hover">
+                    <h3 class="text-lg sm:text-xl font-semibold text-gray-700"><i class="fas fa-user-nurse mr-2 text-blue-600"></i>Available Staff</h3>
+                    <p class="text-3xl sm:text-4xl text-blue-600 font-extrabold mt-2">78</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Patients Section -->
+        <section id="patients" class="mb-10 fade-in">
+            <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mb-6"><i class="fas fa-user-injured mr-2"></i>Patient Management</h2>
+            <div class="bg-white p-4 sm:p-6 rounded-xl shadow-lg">
+                <table class="w-full text-left">
+                    <thead>
+                        <tr class="bg-gray-100 text-gray-700">
+                            <th class="p-2 sm:p-4 font-semibold">ID</th>
+                            <th class="p-2 sm:p-4 font-semibold">Name</th>
+                            <th class="p-2 sm:p-4 font-semibold">Age</th>
+                            <th class="p-2 sm:p-4 font-semibold">Condition</th>
+                            <th class="p-2 sm:p-4 font-semibold">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="patientTable">
+                        <tr>
+                            <td class="p-2 sm:p-4" data-label="ID">001</td>
+                            <td class="p-2 sm:p-4" data-label="Name">John Doe</td>
+                            <td class="p-2 sm:p-4" data-label="Age">45</td>
+                            <td class="p-2 sm:p-4" data-label="Condition">Hypertension</td>
+                            <td class="p-2 sm:p-4" data-label="Actions">
+                                <button class="text-blue-600 hover:text-blue-800 font-medium action-btn" onclick="viewPatient('001')"><i class="fas fa-eye mr-1"></i>View</button>
+                                <button class="text-red-600 hover:text-red-800 font-medium ml-2 sm:ml-4 action-btn" onclick="deletePatient('001')"><i class="fas fa-trash mr-1"></i>Delete</button>
+                            </td>
+                        </tr>
+                        <!-- More rows can be added dynamically -->
+                    </tbody>
+                </table>
+                <button class="mt-4 sm:mt-6 bg-blue-600 text-white px-4 sm:px-6 py-2 sm:py-3 rounded-lg btn-primary" onclick="addPatient()"><i class="fas fa-plus mr-2"></i>Add Patient</button>
+            </div>
+        </section>
+
+        <!-- Appointments Section -->
+        <section id="appointments" class="mb-10 fade-in">
+            <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mb-6"><i class="fas fa-calendar-check mr-2"></i>Appointments</h2>
+            <div class="bg-white p-4 sm:p-6 rounded-xl shadow-lg">
+                <table class="w-full text-left">
+                    <thead>
+                        <tr class="bg-gray-100 text-gray-700">
+                            <th class="p-2 sm:p-4 font-semibold">Date</th>
+                            <th class="p-2 sm:p-4 font-semibold">Time</th>
+                            <th class="p-2 sm:p-4 font-semibold">Patient</th>
+                            <th class="p-2 sm:p-4 font-semibold">Doctor</th>
+                            <th class="p-2 sm:p-4 font-semibold">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointmentTable">
+                        <tr>
+                            <td class="p-2 sm:p-4" data-label="Date">2025-08-14</td>
+                            <td class="p-2 sm:p-4" data-label="Time">10:00 AM</td>
+                            <td class="p-2 sm:p-4" data-label="Patient">Jane Smith</td>
+                            <td class="p-2 sm:p-4" data-label="Doctor">Dr. Adams</td>
+                            <td class="p-2 sm:p-4" data-label="Actions">
+                                <button class="text-blue-600 hover:text-blue-800 font-medium action-btn" onclick="viewAppointment('001')"><i class="fas fa-eye mr-1"></i>View</button>
+                                <button class="text-red-600 hover:text-red-800 font-medium ml-2 sm:ml-4 action-btn" onclick="cancelAppointment('001')"><i class="fas fa-times mr-1"></i>Cancel</button>
+                            </td>
+                        </tr>
+                        <!-- More rows can be added dynamically -->
+                    </tbody>
+                </table>
+                <button class="mt-4 sm:mt-6 bg-blue-600 text-white px-4 sm:px-6 py-2 sm:py-3 rounded-lg btn-primary" onclick="scheduleAppointment()"><i class="fas fa-calendar-plus mr-2"></i>Schedule Appointment</button>
+            </div>
+        </section>
+
+        <!-- Staff Section -->
+        <section id="staff" class="fade-in">
+            <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mb-6"><i class="fas fa-user-md mr-2"></i>Staff Management</h2>
+            <div class="bg-white p-4 sm:p-6 rounded-xl shadow-lg">
+                <table class="w-full text-left">
+                    <thead>
+                        <tr class="bg-gray-100 text-gray-700">
+                            <th class="p-2 sm:p-4 font-semibold">ID</th>
+                            <th class="p-2 sm:p-4 font-semibold">Name</th>
+                            <th class="p-2 sm:p-4 font-semibold">Role</th>
+                            <th class="p-2 sm:p-4 font-semibold">Department</th>
+                            <th class="p-2 sm:p-4 font-semibold">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="staffTable">
+                        <tr>
+                            <td class="p-2 sm:p-4" data-label="ID">S001</td>
+                            <td class="p-2 sm:p-4" data-label="Name">Dr. Emily Brown</td>
+                            <td class="p-2 sm:p-4" data-label="Role">Cardiologist</td>
+                            <td class="p-2 sm:p-4" data-label="Department">Cardiology</td>
+                            <td class="p-2 sm:p-4" data-label="Actions">
+                                <button class="text-blue-600 hover:text-blue-800 font-medium action-btn" onclick="viewStaff('S001')"><i class="fas fa-eye mr-1"></i>View</button>
+                                <button class="text-red-600 hover:text-red-800 font-medium ml-2 sm:ml-4 action-btn" onclick="deleteStaff('S001')"><i class="fas fa-trash mr-1"></i>Delete</button>
+                            </td>
+                        </tr>
+                        <!-- More rows can be added dynamically -->
+                    </tbody>
+                </table>
+                <button class="mt-4 sm:mt-6 bg-blue-600 text-white px-4 sm:px-6 py-2 sm:py-3 rounded-lg btn-primary" onclick="addStaff()"><i class="fas fa-plus mr-2"></i>Add Staff</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer狸
+    <footer class="bg-gradient-to-r from-blue-700 to-blue-500 text-white py-8">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Hospital Info -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4"><i class="fas fa-hospital mr-2"></i>Hospital Management System</h3>
+                    <p class="text-sm">Providing world-class healthcare services with compassion and excellence.</p>
+                    <p class="text-sm mt-2"><i class="fas fa-map-marker-alt mr-2"></i>123 Health St, Wellness City</p>
+                    <p class="text-sm"><i class="fas fa-phone mr-2"></i>(123) 456-7890</p>
+                    <p class="text-sm"><i class="fas fa-envelope mr-2"></i>contact@hospital.com</p>
+                </div>
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4"><i class="fas fa-link mr-2"></i>Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#dashboard" class="text-sm hover:text-blue-100 transition duration-200"><i class="fas fa-tachometer-alt mr-2"></i>Dashboard</a></li>
+                        <li><a href="#patients" class="text-sm hover:text-blue-100 transition duration-200"><i class="fas fa-user-injured mr-2"></i>Patients</a></li>
+                        <li><a href="#appointments" class="text-sm hover:text-blue-100 transition duration-200"><i class="fas fa-calendar-check mr-2"></i>Appointments</a></li>
+                        <li><a href="#staff" class="text-sm hover:text-blue-100 transition duration-200"><i class="fas fa-user-md mr-2"></i>Staff</a></li>
+                    </ul>
+                </div>
+                <!-- Social Media -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4"><i class="fas fa-globe mr-2"></i>Connect With Us</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-2xl hover:text-blue-100 transition duration-200"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-2xl hover:text-blue-100 transition duration-200"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-2xl hover:text-blue-100 transition duration-200"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 text-center border-t border-blue-400 pt-4">
+                <p class="text-sm">&copy; 2025 Hospital Management System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for basic interactivity and hamburger menu -->
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('hidden');
+            const icon = hamburger.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        function addPatient() {
+            alert("Add Patient functionality to be implemented.");
+        }
+
+        function viewPatient(id) {
+            alert(`Viewing patient with ID: ${id}`);
+        }
+
+        function deletePatient(id) {
+            if (confirm(`Are you sure you want to delete patient with ID: ${id}?`)) {
+                alert(`Patient with ID: ${id} deleted.`);
+            }
+        }
+
+        function scheduleAppointment() {
+            alert("Schedule Appointment functionality to be implemented.");
+        }
+
+        function viewAppointment(id) {
+            alert(`Viewing appointment with ID: ${id}`);
+        }
+
+        function cancelAppointment(id) {
+            if (confirm(`Are you sure you want to cancel appointment with ID: ${id}?`)) {
+                alert(`Appointment with ID: ${id} cancelled.`);
+            }
+        }
+
+        function addStaff() {
+            alert("Add Staff functionality to be implemented.");
+        }
+
+        function viewStaff(id) {
+            alert(`Viewing staff with ID: ${id}`);
+        }
+
+        function deleteStaff(id) {
+            if (confirm(`Are you sure you want to delete staff with ID: ${id}?`)) {
+                alert(`Staff with ID: ${id} deleted.`);
+            }
+        }
+    </script>
+</body>
+</html>
